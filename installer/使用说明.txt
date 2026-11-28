@@ -1,0 +1,211 @@
+============================================================
+ 安卓安装器 v2.1.0  （Windows 10 / 11 64 位）
+ Android Installer v2.1.0
+============================================================
+
+【安装版 / Setup】
+1. 运行「安卓安装器-Setup-x64.exe」，按向导下一步即可。
+2. 默认安装到当前用户目录，不需要管理员权限；会创建开始菜单和桌面快捷方式。
+3. 安装后从「开始菜单 → 安卓安装器」或桌面图标启动。
+4. 卸载：开始菜单 → 安卓安装器 → 卸载安卓安装器，或 Windows 设置 → 应用。
+
+1. Run "安卓安装器-Setup-x64.exe" and follow the wizard.
+2. It installs per-user (no administrator required) and creates Start Menu/Desktop shortcuts.
+3. Launch from the Start Menu or the Desktop shortcut.
+4. Uninstall from the Start Menu or Windows Settings > Apps.
+
+
+【绿色版 / Portable】
+解压 ZIP 后直接双击 AndroidInstaller.exe；不要只复制 exe，必须保留同目录的
+dll、json 和 adb 文件夹。安装版和绿色版使用同一套程序文件。
+
+Unzip the portable package and run AndroidInstaller.exe. Keep the DLL/JSON files
+and the adb folder together; do not copy only the exe.
+
+
+【内置模拟器（重点）/ Built-in emulator】
+v2.1.0：新增「三引擎中心」，主界面「内置模拟器」标题右侧的「三引擎」入口
+可以查看 Google 官方模拟器、Android-x86、Bliss OS 三款引擎的状态。
+官方引擎沿用原有的一键安装/启动流程；Android-x86 与 Bliss OS 是实验性
+VirtualBox 虚拟机引擎，需要单独安装 VirtualBox 并自备 ISO 镜像。
+
+v2.0.4：模拟器组件安装完成后自动启动并进入 Android 桌面；已安装状态
+直接显示「可直接使用」，主按钮改为「启动并使用」。设备空闲状态会直接
+提示内置模拟器已安装，不再只显示「未检测到设备」。
+主界面「使用提示」保持直接展开全部帮助内容。
+本次同时保留了 2.0.2 的修复：深色主题下设备列表选中项外圈不再出现浅灰/白色矩形边。
+v2.0.1 曾修复单实例文件转发、模拟器误接管和分卷包 Zip Slip 路径穿越。
+
+1. 点击「内置模拟器」卡片右侧的「启动并使用」（首次显示「安装并启动」）。
+2. 首次启动会自动从 Google 官方服务器下载：
+   • Android 命令行工具（约 150 MB）
+   • Android Emulator（约 1 GB）
+   • Android 16 系统镜像（约 2 GB）
+   合计下载约 3–4 GB，安装后约占用 7–8 GB 磁盘；视网络情况需要 5–20 分钟。
+3. 组件准备完成后会自动创建并启动模拟器（默认端口 5580），
+   模拟器会出现在设备列表，状态变为「运行中」。
+4. 拖入 APK，点击「安装并运行」，程序会自动安装并启动该应用。
+5. 不需要时点击「关闭模拟器」；关闭后已安装的应用和数据仍保留。
+
+1. Click "Start emulator" in the Built-in emulator card.
+2. The first launch downloads from Google's official servers:
+   • Android command-line tools (~150 MB)
+   • Android Emulator (~1 GB)
+   • Android 16 system image (~2 GB)
+   About 3–4 GB download and 7–8 GB on disk; allow 5–20 minutes.
+3. The app creates and starts the emulator (default port 5580), then it appears
+   in the device list as "Running".
+4. Drop an APK, click "Install & run"; the app installs and launches it.
+5. Click "Stop emulator" when done. Installed apps and data are kept.
+
+
+【三引擎中心 / Engine center】
+1. 主界面「内置模拟器」标题右侧点「三引擎」打开引擎中心。
+2. Google 官方模拟器：就是上面的内置引擎，可直接装 APK，不需要 VirtualBox。
+3. Android-x86：开源 x86 系统镜像（官方最新稳定为 Android 9.0-r2 归档版）。
+   不是 Windows 原生模拟器，需要 VirtualBox；首次要在虚拟机窗口里完成系统安装，
+   之后可长期复用；建议在系统内开启开发者调试后再连 ADB 5555。
+4. Bliss OS：官方公共镜像已暂停，目前只有归档版本；同样需要 VirtualBox，
+   兼容性和稳定性有限，建议只作实验用途。
+5. 两款 VM 引擎都支持「下载页面」「导入 OVA」「切换硬盘启动」「连接 ADB」。
+   安装包不内置 ISO/VirtualBox，避免安装体积过大。
+6. 「官方页面」按钮打开上游项目页面；「VirtualBox 官网」按钮打开 VirtualBox 下载页。
+
+1. Click "3 engines" at the right of the Built-in emulator title.
+2. Google official emulator: the same built-in engine; installs APKs without VirtualBox.
+3. Android-x86: an open-source x86 image (latest official stable is the Android 9.0-r2 archive).
+   It is not a native Windows emulator. It needs VirtualBox and a one-time in-VM install;
+   enable developer debugging in the guest before using ADB on port 5555.
+4. Bliss OS: official public images are paused; only archives remain. It also needs
+   VirtualBox and has limited compatibility/stability, so treat it as experimental.
+5. Both VM engines offer download page, OVA import, boot-from-disk and ADB connect.
+   ISO/VirtualBox are not bundled to keep the installer small.
+6. "Official page" opens the upstream project page; "VirtualBox site" opens the download page.
+
+
+【用手机安装 / Install to a phone】
+1. 手机打开「开发者选项 → USB 调试」，用数据线连接电脑。
+2. 手机弹出「允许 USB 调试吗？」时点允许，建议勾选「一律允许」。
+3. 把 .apk / .apks / .xapk / .apkm 拖进窗口，或点击虚线框选择文件。
+4. 设备出现在左侧后，点「安装到手机」或「安装并运行」。
+
+1. Enable Developer options and USB debugging on the phone, then connect the cable.
+2. Approve the "Allow USB debugging?" prompt on the phone.
+3. Drop an .apk / .apks / .xapk / .apkm into the window, or click the dashed area.
+4. When the device appears, click "Install to phone" / "Install & run".
+
+
+【支持的安装包 / Supported packages】
+• .apk       普通安装包，直接安装。
+• .apks      App Bundle 分卷包，自动选择与设备匹配的分卷后整体安装。
+• .xapk      带 OBB 数据的分卷包；安装成功后自动把 OBB 推送到设备。
+• .apkm      APKMirror 风格的分卷包，同样自动选择分卷。
+
+程序会读取设备的 CPU 架构（arm64-v8a / armeabi-v7a / x86 / x86_64）、
+屏幕密度和系统语言，从分卷包中只挑选 base + 对应的 config 分卷，
+不会把不兼容的 ABI / 密度分卷一起安装。
+
+The app reads the device's CPU ABI, screen density and locale, then picks the
+matching base + config splits. Incompatible ABI/density splits are not installed.
+
+
+【无线连接 / Wireless debugging（Android 11+）】
+1. 手机与电脑连同一个 Wi-Fi。
+2. 手机：开发者选项 → 无线调试 → 开启。
+3. 点「使用配对码配对设备」，记下 IP、配对端口和 6 位配对码。
+4. 本程序点「无线连接」，填入手机显示的 IP:调试端口；
+   勾选「配对」后填入配对端口与配对码，先配对，再连接。
+
+1. Put phone and PC on the same Wi-Fi.
+2. Phone: Developer options > Wireless debugging > On.
+3. Tap "Pair device with pairing code" and note the IP, pairing port and code.
+4. In the app click "Wireless", enter IP:debug-port, enable "Pair", fill the
+   pairing port and code, then pair and connect.
+
+
+【模拟器常见问题 / Emulator troubleshooting】
+• 首次下载失败：确认能访问 dl.google.com；公司网络/代理可能需要放行。
+  重新点击「重试启动」即可续传，已下载的部分会保留。
+• 磁盘不足：首次初始化至少需要约 10 GB 可用空间。
+• 模拟器启动失败：确认 Windows 已开启「虚拟机平台 / Hyper-V」或 WHPX；
+  在任务管理器 → 性能 → CPU 中应看到「虚拟化：已启用」。
+  如果仍失败，先关闭其他模拟器（BlueStacks / MuMu / 雷电），再重试。
+• 个别应用无法运行：内置模拟器是 x86_64 架构，只提供 ARM 原生库的
+  应用可能提示 INSTALL_FAILED_NO_MATCHING_ABIS 或启动后闪退；
+  这类应用请改用 ARM 真机安装。
+• 模拟器画面卡顿：关闭其他占用显卡/CPU 的程序；程序默认使用自动 GPU。
+• 想清空模拟器：关闭程序后删除 %LOCALAPPDATA%\AndroidInstaller 文件夹，
+  下次启动会重新创建（会丢失模拟器内已安装的应用和数据）。
+• 模拟器组件位置：%LOCALAPPDATA%\AndroidInstaller\sdk 和 android-home；
+  程序卸载不会自动删除这些大文件，需要手动清理。
+
+• Download fails: allow dl.google.com through your firewall/proxy and retry;
+  partial downloads are resumed.
+• Disk: first-time setup needs about 10 GB free.
+• Startup fails: enable Windows "Virtual Machine Platform"/Hyper-V or WHPX;
+  Task Manager > Performance > CPU should show Virtualization: Enabled.
+  Close other emulators (BlueStacks/MuMu/LDPlayer) and retry.
+• ARM-only apps may fail on the x86_64 emulator; use a real ARM phone.
+• To reset the emulator, close the app and delete %LOCALAPPDATA%\AndroidInstaller.
+• Emulator components live in %LOCALAPPDATA%\AndroidInstaller; uninstalling the
+  app does not remove these large files automatically.
+
+
+【手机常见问题 / Phone troubleshooting】
+• 检测不到设备：换 USB 数据线 / 换 USB 口；Windows 设备管理器里应出现
+  "Android ADB Interface" 或 "ADB Interface"。部分品牌手机需要安装厂商 USB 驱动。
+• 显示「未授权」：解锁手机，在弹窗中点「允许」；可在开发者选项中撤销 USB
+  调试授权后重插。
+• 签名冲突（INSTALL_FAILED_UPDATE_INCOMPATIBLE）：设备上已装同包名、不同签名
+  的版本。程序会询问是否卸载旧版并重试；卸载会清除该应用数据。
+• 系统禁止安装（MIUI / ColorOS / EMUI 等）：在开发者选项打开「USB 安装」，
+  关闭「应用验证 / 安装校验」，或把「USB 安装」设为允许。
+• 安装包版本降级被拒：勾选「允许降级」。
+• 测试包被拒：勾选「测试安装」。
+• 分卷包安装失败：确认选择的是完整 .apks/.xapk/.apkm；程序会自动匹配分卷。
+
+• Device not found: try another cable/USB port. Device Manager should show an
+  "Android ADB Interface". Some OEM phones need the vendor USB driver.
+• "Unauthorized": unlock the phone and tap Allow.
+• Signature conflict: uninstall the old app when prompted (its data will be erased).
+• OEM restrictions: enable "USB installation" and disable app verification.
+• Downgrade refused: tick "Allow downgrade". Test-only package: tick "Test install".
+
+
+【通用问题 / General】
+• 首次运行出现「Windows 已保护你的电脑」：这是未做数字签名的正常提示。
+  点「更多信息」→「仍要运行」即可。
+• 界面显示异常（黑屏、闪烁、花屏）：从开始菜单运行「安卓安装器（安全模式）」，
+  它会用软件渲染启动；绿色版可执行 AndroidInstaller.exe --safe。
+• 双击无反应：查看 %APPDATA%\AndroidInstaller\crash.log；如被安全软件拦截，
+  请把整个程序目录加入信任。不要只复制 exe 单独运行。
+• 程序自身不收集用户数据；模拟器组件由 Google 官方 SDK 下载，首次准备需要联网，
+  下载完成后模拟器可离线使用。
+
+• SmartScreen warning: the setup/exe is unsigned. Click "More info" > "Run anyway".
+• UI issue: launch "Android Installer (Safe Mode)" from Start Menu; it uses software rendering.
+  For the portable build, run AndroidInstaller.exe --safe.
+• Nothing happens on launch: check %APPDATA%\AndroidInstaller\crash.log and your
+  antivirus quarantine. Keep the whole folder together.
+• The app itself does not collect user data. First-time emulator setup needs network
+  to download official Google SDK components; afterwards it works offline.
+
+
+【文件说明 / Files】
+AndroidInstaller.exe    主程序（自带 .NET 8 运行时）
+AndroidInstaller.dll    程序主体（请勿删除）
+adb\adb.exe             内置 ADB（Google platform-tools 37.0.3 / adb 1.0.41）
+ADB_NOTICE.txt          ADB 来源与许可说明
+使用说明.txt            本说明
+其它 dll / json         .NET 运行时依赖，请保持目录完整
+
+请勿只把 exe 单独拷走：必须保留同目录下的 dll 与 adb 文件夹。
+Do not copy only the exe: keep the DLLs and the adb folder together.
+
+
+【系统要求 / Requirements】
+Windows 10 或 Windows 11，64 位（x64）。
+官方模拟器需要 CPU 虚拟化（VT-x/AMD-V）和约 5–8 GB 磁盘空间。
+Android-x86 / Bliss OS 虚拟机引擎还需要单独安装 VirtualBox（不随安装包分发）。
+设置保存在 %APPDATA%\AndroidInstaller\settings.json，删除该文件夹即可恢复默认。
+Settings live in %APPDATA%\AndroidInstaller. Delete that folder to reset.

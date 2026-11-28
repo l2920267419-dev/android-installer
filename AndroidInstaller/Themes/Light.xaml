@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="WindowBg" Color="#F5F5F6" />
+    <SolidColorBrush x:Key="CardBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardBorder" Color="#E3E3E7" />
+    <SolidColorBrush x:Key="Divider" Color="#E9E9ED" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#101013" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#6C6C75" />
+    <SolidColorBrush x:Key="TextTertiary" Color="#9B9BA4" />
+    <SolidColorBrush x:Key="AccentBg" Color="#111114" />
+    <SolidColorBrush x:Key="AccentHover" Color="#2A2A30" />
+    <SolidColorBrush x:Key="AccentFg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HoverBg" Color="#F1F1F3" />
+    <SolidColorBrush x:Key="SelectedBg" Color="#EAEAEE" />
+    <SolidColorBrush x:Key="InputBg" Color="#FAFAFB" />
+    <SolidColorBrush x:Key="ToggleOff" Color="#D8D8DE" />
+    <SolidColorBrush x:Key="ToggleThumb" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TagBg" Color="#F0F0F3" />
+    <SolidColorBrush x:Key="ScrollThumb" Color="#C8C8CF" />
+    <SolidColorBrush x:Key="OverlayBg" Color="#F0F0F2" />
+    <SolidColorBrush x:Key="ShadowLine" Color="#E6E6EA" />
+
+</ResourceDictionary>

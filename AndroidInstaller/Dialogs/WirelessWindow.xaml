@@ -1,0 +1,52 @@
+<Window x:Class="AndroidInstaller.Dialogs.WirelessWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:AndroidInstaller.Localization"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{DynamicResource WindowBg}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Microsoft YaHei UI" FontSize="13"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+    <Border Padding="24">
+        <StackPanel>
+            <TextBlock Text="{loc:Tr WirelessTitle}" FontSize="17" FontWeight="SemiBold" />
+            <TextBlock Text="{loc:Tr WirelessDesc}" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+
+            <TextBlock Text="{loc:Tr AddressLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" Margin="0,18,0,6" />
+            <TextBox x:Name="AddressBox" Style="{StaticResource InputTextBox}" Height="38" />
+            <TextBlock Text="{loc:Tr AddressHint}" Style="{StaticResource Caption}" Margin="0,5,0,0" />
+
+            <CheckBox x:Name="PairToggle" Style="{StaticResource Switch}" Content="{loc:Tr PairToggle}"
+                      Margin="0,16,0,0" Checked="PairToggle_Changed" Unchecked="PairToggle_Changed" />
+
+            <StackPanel x:Name="PairPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="132" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr PairPortLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBox x:Name="PairPortBox" Style="{StaticResource InputTextBox}" Height="38" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{loc:Tr PairCodeLabel}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" />
+                        <TextBox x:Name="PairCodeBox" Style="{StaticResource InputTextBox}" Height="38" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="{loc:Tr PairHint}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+            </StackPanel>
+
+            <TextBlock x:Name="StatusText" FontSize="11.5" Foreground="{DynamicResource TextPrimary}"
+                       TextWrapping="Wrap" Margin="0,14,0,0" MinHeight="16" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button Style="{StaticResource GhostButton}" Content="{loc:Tr Cancel}" Height="38" Padding="16,0" Click="Cancel_Click" />
+                <Button x:Name="ConnectButton" Style="{StaticResource PrimaryButton}" Height="38" Width="150"
+                        Margin="10,0,0,0" Click="Connect_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

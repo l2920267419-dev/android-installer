@@ -1,0 +1,7 @@
+﻿ADB notice
+==========
+adb.exe, AdbWinApi.dll and AdbWinUsbApi.dll are from Google Android SDK
+Platform-Tools, version 37.0.3 (Android Debug Bridge 1.0.41).
+Source: https://developer.android.com/tools/releases/platform-tools
+Copyright (C) 2007-2026 The Android Open Source Project.
+Licensed under the Apache License, Version 2.0.

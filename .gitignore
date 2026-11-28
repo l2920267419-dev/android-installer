@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+publish/
+安卓安装器/
+*.user
+*.suo
+.vs/
+
+# Logs and local test artifacts
+*.log
+*.png.txt
+
+# OS files
+Thumbs.db
+.DS_Store
