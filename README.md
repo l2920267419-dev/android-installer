@@ -34,8 +34,8 @@ Windows 上更省事的 Android 安装包工具：连接手机，或启用内置
 
 | 文件 | 用途 | 说明 |
 | --- | --- | --- |
-| `安卓安装器-Setup-x64.exe` | 安装版（推荐） | 当前用户安装，创建开始菜单/桌面快捷方式，注册 APK 文件关联 |
-| `安卓安装器-Windows-x64.zip` | 绿色版 | 解压后直接运行 `AndroidInstaller.exe`，不写安装目录 |
+| [`AndroidInstaller-Setup-x64.exe`](https://github.com/l2920267419-dev/android-installer/releases/latest/download/AndroidInstaller-Setup-x64.exe) | 安装版（推荐） | 当前用户安装，创建开始菜单/桌面快捷方式，注册 APK 文件关联 |
+| [`AndroidInstaller-Windows-x64.zip`](https://github.com/l2920267419-dev/android-installer/releases/latest/download/AndroidInstaller-Windows-x64.zip) | 绿色版 | 解压后直接运行 `AndroidInstaller.exe`，不写安装目录 |
 
 安装版不需要管理员权限，安装位置为 `%LOCALAPPDATA%\Programs\AndroidInstaller`。安装包未做代码签名，Windows SmartScreen 可能提示未知发布者，确认来源后可选择「更多信息 → 仍要运行」。
 
